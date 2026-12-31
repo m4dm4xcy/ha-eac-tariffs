@@ -1,0 +1,5 @@
+pytest-homeassistant-custom-component==0.13.375
+# Same version as Home Assistant itself uses; newer ones break the test tools.
+habluetooth==7.1.2
+pypdf==7.4.2
+ruff==0.17.8

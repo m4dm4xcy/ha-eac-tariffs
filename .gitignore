@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+.vscode/
+.idea/
+# Private notes and full page copies, on the owner's PC only
+/local/
+/docs/BRIEF.md

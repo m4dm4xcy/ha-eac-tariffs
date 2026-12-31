@@ -1,0 +1,24 @@
+{
+  "entity": {
+    "button": { "refresh": { "default": "mdi:refresh" } },
+    "sensor": {
+      "total": { "default": "mdi:cash" },
+      "total_standard": { "default": "mdi:weather-sunny" },
+      "total_economy": { "default": "mdi:weather-night" },
+      "generation": { "default": "mdi:factory" },
+      "fuel": { "default": "mdi:barrel" },
+      "network": { "default": "mdi:transmission-tower" },
+      "ancillary": { "default": "mdi:wrench" },
+      "public_service": { "default": "mdi:hand-heart" },
+      "res_fund": { "default": "mdi:leaf" },
+      "vat": { "default": "mdi:percent" },
+      "meter_reading": { "default": "mdi:meter-electric" },
+      "supply": { "default": "mdi:file-document" },
+      "bill": { "default": "mdi:receipt-text" },
+      "credit": { "default": "mdi:solar-power" },
+      "imported": { "default": "mdi:transmission-tower-export" },
+      "exported": { "default": "mdi:transmission-tower-import" },
+      "days_left": { "default": "mdi:calendar-clock" }
+    }
+  }
+}

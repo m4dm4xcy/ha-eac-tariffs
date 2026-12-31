@@ -1,0 +1,29 @@
+name: Problem
+description: Something does not work or a price is wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out your name, address and EAC account number, also in pictures.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Version of this integration and of Home Assistant
+    validations:
+      required: true
+  - type: dropdown
+    id: tariff
+    attributes:
+      label: Tariff
+      options: ["01", "02", "Other"]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log lines that mention eac_tariffs
+      render: text

@@ -1,0 +1,159 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EAC electricity prices",
+        "description": "Choose your tariff. To also see your bill so far, choose your meter sensors; leave them empty for prices only.",
+        "data": {
+          "tariff": "Tariff",
+          "import_sensor": "Grid import sensor",
+          "export_sensor": "Grid export sensor",
+          "billing_start": "Billing start date",
+          "starting_credit": "Starting credit"
+        },
+        "data_description": {
+          "import_sensor": "Total energy taken from the grid. Tariff 01 only for now.",
+          "export_sensor": "Total energy sent to the grid. Leave empty without solar.",
+          "billing_start": "The day your current billing period started (last day of the previous bill).",
+          "starting_credit": "Unused solar credit carried over from the previous bill."
+        }
+      }
+    },
+    "error": {
+      "not_a_meter": "Choose a sensor that keeps a running energy total.",
+      "import_needed": "Choose the import sensor too.",
+      "same_sensor": "Import and export must be different sensors.",
+      "bill_needs_tariff_01": "The bill works only with tariff 01 for now. Leave the sensors empty to see tariff 02 prices.",
+      "start_needed": "Enter the billing start date.",
+      "start_in_future": "The date is in the future."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "EAC settings",
+        "description": "When a new bill arrives, enter its last day as the new billing start and the credit it shows.",
+        "data": {
+          "tariff": "Tariff",
+          "import_sensor": "Grid import sensor",
+          "export_sensor": "Grid export sensor",
+          "billing_start": "Billing start date",
+          "starting_credit": "Starting credit"
+        },
+        "data_description": {
+          "import_sensor": "Total energy taken from the grid. Tariff 01 only for now.",
+          "export_sensor": "Total energy sent to the grid. Leave empty without solar.",
+          "billing_start": "The day your current billing period started (last day of the previous bill).",
+          "starting_credit": "Unused solar credit carried over from the previous bill."
+        }
+      }
+    },
+    "error": {
+      "not_a_meter": "Choose a sensor that keeps a running energy total.",
+      "import_needed": "Choose the import sensor too.",
+      "same_sensor": "Import and export must be different sensors.",
+      "bill_needs_tariff_01": "The bill works only with tariff 01 for now. Leave the sensors empty to see tariff 02 prices.",
+      "start_needed": "Enter the billing start date.",
+      "start_in_future": "The date is in the future."
+    }
+  },
+  "selector": {
+    "tariff": {
+      "options": {
+        "01": "01 - Single rate",
+        "02": "02 - Two rates (day / night)"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": {
+        "name": "Refresh prices"
+      }
+    },
+    "sensor": {
+      "total": {
+        "name": "Total price"
+      },
+      "total_standard": {
+        "name": "Total price standard (09:00-23:00)"
+      },
+      "total_economy": {
+        "name": "Total price economy (23:00-09:00)"
+      },
+      "generation": {
+        "name": "Generation"
+      },
+      "fuel": {
+        "name": "Fuel adjustment"
+      },
+      "network": {
+        "name": "Network"
+      },
+      "ancillary": {
+        "name": "Ancillary services"
+      },
+      "public_service": {
+        "name": "Public service obligations"
+      },
+      "res_fund": {
+        "name": "RES fund"
+      },
+      "vat": {
+        "name": "VAT"
+      },
+      "meter_reading": {
+        "name": "Meter reading charge"
+      },
+      "supply": {
+        "name": "Supply charge"
+      },
+      "last_read": {
+        "name": "Prices last read"
+      },
+      "bill": {
+        "name": "Bill so far"
+      },
+      "credit": {
+        "name": "Solar credit left"
+      },
+      "imported": {
+        "name": "Import this period"
+      },
+      "exported": {
+        "name": "Export this period"
+      },
+      "days_left": {
+        "name": "Days left in period"
+      }
+    }
+  },
+  "exceptions": {
+    "no_prices": {
+      "message": "Could not read these EAC pages yet: {sources}"
+    },
+    "no_history": {
+      "message": "No energy history found for {entity} since the billing start"
+    },
+    "refresh_failed": {
+      "message": "Could not read: {sources}. The last good prices are kept."
+    },
+    "went_backwards": {
+      "message": "{entity} went down since the billing start, so the bill cannot be worked out. Check whether the meter sensor was replaced or reset."
+    }
+  },
+  "issues": {
+    "source_failing": {
+      "title": "EAC prices may be out of date",
+      "description": "The EAC page \"{source}\" could not be read since {since}. The last good prices are still used. The page may be down or may have changed. If this stays for long, check for an update of this integration."
+    },
+    "rates_expired": {
+      "title": "VAT or RES fund rate needs checking",
+      "description": "The known dates for the VAT or RES fund rate have passed. The last known rates are still used: VAT {vat}%, RES fund {res_fund} EUR/kWh. Check for an update of this integration, and compare with your next bill."
+    },
+    "history_missing": {
+      "title": "Bill may be too low",
+      "description": "{entity} has no history from the billing start date ({start}), so energy from before its history began is missing from the bill. This clears by itself with the next billing period."
+    }
+  }
+}
